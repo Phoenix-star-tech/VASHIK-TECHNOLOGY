@@ -1,22 +1,5 @@
-'use client';
-
 export default function Contact() {
   const email = 'vashiktechnology@gmail.com';
-
-  const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const isMobile =
-      /Android|iPhone|iPad|iPod|webOS|BlackBerry/i.test(navigator.userAgent) ||
-      window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-
-    if (!isMobile) {
-      e.preventDefault();
-      window.open(
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`,
-        '_blank',
-        'noopener,noreferrer'
-      );
-    }
-  };
 
   return (
     <section className="section contact section--cinematic" id="contact">
@@ -41,10 +24,11 @@ export default function Contact() {
         </div>
         <div className="contact__actions" id="contact-actions">
           <a
-            href={`mailto:${email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn btn--primary btn--lg"
             data-cursor="button"
-            onClick={handleEmailClick}
           >
             {email}
           </a>

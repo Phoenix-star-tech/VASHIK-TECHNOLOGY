@@ -1480,7 +1480,7 @@ img {
   margin-top: auto;
 }
 
-/* ── Our Projects ── */
+/* ── Our Products ── */
 .services-projects {
   padding: var(--space-3xl) 0;
   background: var(--gray-50);
@@ -1490,6 +1490,10 @@ img {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-md);
+}
+
+.products-view-more {
+  display: none;
 }
 
 .project-card {
@@ -1535,6 +1539,15 @@ img {
   font-size: 0.9375rem;
   color: var(--gray-500);
   line-height: 1.7;
+}
+
+.project-card__text + .project-card__text {
+  margin-top: 0.65rem;
+}
+
+.project-card__text strong {
+  color: var(--gray-800);
+  font-weight: 600;
 }
 
 .project-card__link {
@@ -2099,6 +2112,26 @@ img {
   .projects-grid {
     grid-template-columns: 1fr;
     gap: var(--space-md);
+  }
+
+  .projects-grid:not(.is-expanded) .project-card:nth-child(n + 3) {
+    display: none;
+  }
+
+  .projects-grid.is-expanded .project-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .products-view-more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-md);
+  }
+
+  .products-view-more__btn {
+    cursor: pointer;
+    min-width: 180px;
   }
 
   .project-card {
@@ -2776,4 +2809,43 @@ img {
   to {
     transform: rotate(360deg);
   }
-}
+}
+
+/* ── Per-Table Pricing Download Button ── */
+.pricing-table-download {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+.pricing-table-download__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.addons-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .pricing-table-download__btn {
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 480px) {
+  .pricing-table-download__btn {
+    width: 100%;
+    max-width: none;
+  }
+
+  .addons-cta .btn {
+    max-width: none;
+  }
+}

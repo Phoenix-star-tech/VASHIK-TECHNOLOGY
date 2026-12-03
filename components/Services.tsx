@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 type TierKey = 'silver' | 'gold' | 'platinum';
 
@@ -195,12 +196,40 @@ const TIERS_DATA: Record<TierKey, TierData> = {
   },
 };
 
+function DownloadIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
+  );
+}
+
 export default function Services() {
   const containerRef = useRef<HTMLElement>(null);
   const [activeMobileTier, setActiveMobileTier] = useState<TierKey>('gold');
   const [showMobileTable, setShowMobileTable] = useState(false);
+  const [showAllProducts, setShowAllProducts] = useState(false);
 
   const currentTier = TIERS_DATA[activeMobileTier];
+
+  const handleToggleProducts = () => {
+    setShowAllProducts((prev) => !prev);
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+  };
 
   useEffect(() => {
     const isMobile =
@@ -877,6 +906,18 @@ export default function Services() {
             </tfoot>
           </table>
         </div>
+
+        <div className="pricing-table-download">
+          <a
+            href="/pricing/VASHIK-Website-Development-Packages.png"
+            download="VASHIK-Website-Development-Packages.png"
+            className="btn btn--primary pricing-table-download__btn"
+            data-cursor="button"
+          >
+            <DownloadIcon />
+            <span>Download the Website Development Package</span>
+          </a>
+        </div>
       </div>
 
       {/* Paid Add-ons */}
@@ -1057,6 +1098,15 @@ export default function Services() {
           <div className="addons-cta">
             <a href="#contact" className="btn btn--ghost" data-cursor="button">
               Request a Quote
+            </a>
+            <a
+              href="/pricing/VASHIK-Paid-Addons.png"
+              download="VASHIK-Paid-Addons.png"
+              className="btn btn--primary pricing-table-download__btn"
+              data-cursor="button"
+            >
+              <DownloadIcon />
+              <span>Download Paid Add-ons</span>
             </a>
           </div>
         </div>
@@ -1529,22 +1579,37 @@ export default function Services() {
               </a>
             </div>
           </div>
+
+          <div className="pricing-table-download">
+            <a
+              href="/pricing/VASHIK-Support-Maintenance.png"
+              download="VASHIK-Support-Maintenance.png"
+              className="btn btn--primary pricing-table-download__btn"
+              data-cursor="button"
+            >
+              <DownloadIcon />
+              <span>Download Ongoing Support &amp; Maintenance</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Our Projects */}
+      {/* Our Products */}
       <div className="services-projects" id="services-projects">
         <div className="container">
           <div className="section__header section__header--center">
             <h3 className="services-sub__title" id="projects-title">
-              Our Projects
+              Our Products
             </h3>
             <p className="section__desc" id="projects-desc">
-              Platforms we&apos;ve built that showcase our engineering
+              Products we&apos;ve built that showcase our engineering
               capabilities.
             </p>
           </div>
-          <div className="projects-grid" id="projects-grid">
+          <div
+            className={`projects-grid ${showAllProducts ? 'is-expanded' : ''}`}
+            id="projects-grid"
+          >
             <article className="project-card" data-cursor="card" data-tilt>
               <div className="project-card__index">01</div>
               <div className="project-card__icon">
@@ -1618,6 +1683,67 @@ export default function Services() {
                 Visit Site &rarr;
               </a>
             </article>
+            <article className="project-card" data-cursor="card" data-tilt>
+              <div className="project-card__index">03</div>
+              <div className="project-card__icon">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3z" />
+                  <path d="M20 14v3h-3" />
+                  <path d="M14 20h7v-3" />
+                </svg>
+              </div>
+              <h4 className="project-card__title">
+                LOVEscan – Smart Restaurant Experience
+              </h4>
+              <p className="project-card__text">
+                <strong>A little less waiting. A lot more flavour.</strong>
+              </p>
+              <p className="project-card__text">
+                LOVEscan is a smart digital restaurant solution that makes
+                dining faster and more convenient. Customers can scan a QR code
+                at their table, explore the digital menu, discover their
+                favourite dishes, place orders, and track them in real time.
+              </p>
+              <p className="project-card__text">
+                It helps restaurants simplify service, reduce waiting time, and
+                provide a smoother dining experience.
+              </p>
+              <p className="project-card__text">
+                <strong>Scan. Explore. Order. Enjoy.</strong>
+              </p>
+              <a
+                href="https://lovescan.vashik.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-card__link"
+                data-cursor="link"
+              >
+                Visit Site &rarr;
+              </a>
+            </article>
+          </div>
+          <div className="products-view-more">
+            <button
+              type="button"
+              id="products-view-more-btn"
+              className="btn btn--ghost btn--sm products-view-more__btn"
+              onClick={handleToggleProducts}
+              aria-expanded={showAllProducts}
+            >
+              {showAllProducts ? 'Show Less' : 'View More'}
+            </button>
           </div>
         </div>
       </div>
